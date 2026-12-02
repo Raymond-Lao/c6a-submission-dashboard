@@ -1,0 +1,910 @@
+{
+  "C1": {
+    "title": "课程资料获取与翻译",
+    "required": [
+      {
+        "key": "资料包说明",
+        "label": "资料包说明",
+        "patterns": [
+          "资料包说明",
+          "翻译流程",
+          "SOP"
+        ]
+      },
+      {
+        "key": "AI日志",
+        "label": "AI日志",
+        "patterns": [
+          "AI日志"
+        ]
+      },
+      {
+        "key": "AAR",
+        "label": "复盘AAR",
+        "patterns": [
+          "AAR",
+          "复盘"
+        ]
+      },
+      {
+        "key": "拿来说明",
+        "label": "拿来说明",
+        "patterns": [
+          "拿来说明"
+        ]
+      }
+    ]
+  },
+  "C2": {
+    "title": "AI for Math 论文",
+    "required": [
+      {
+        "key": "论文主文件",
+        "label": "论文主文件",
+        "patterns": [
+          "paper.tex",
+          "论文"
+        ]
+      },
+      {
+        "key": "引用库",
+        "label": "BibTeX引用库",
+        "patterns": [
+          "references.bib",
+          "bib"
+        ]
+      },
+      {
+        "key": "AI日志",
+        "label": "AI日志",
+        "patterns": [
+          "AI日志"
+        ]
+      },
+      {
+        "key": "AAR",
+        "label": "复盘AAR",
+        "patterns": [
+          "AAR",
+          "复盘"
+        ]
+      }
+    ]
+  },
+  "C2A": {
+    "title": "衡量 AGI 的认知能力（提案）",
+    "required": [
+      {
+        "key": "提案正文",
+        "label": "提案正文",
+        "patterns": [
+          "proposal",
+          "提案"
+        ]
+      },
+      {
+        "key": "AI日志",
+        "label": "AI日志",
+        "patterns": [
+          "AI日志"
+        ]
+      },
+      {
+        "key": "拿来说明",
+        "label": "拿来说明",
+        "patterns": [
+          "拿来说明"
+        ]
+      }
+    ]
+  },
+  "C2G": {
+    "title": "参数高尔夫",
+    "required": [
+      {
+        "key": "方案草案",
+        "label": "方案草案",
+        "patterns": [
+          "方案草案"
+        ]
+      },
+      {
+        "key": "方案设计",
+        "label": "方案设计",
+        "patterns": [
+          "方案设计"
+        ]
+      },
+      {
+        "key": "训练代码",
+        "label": "训练代码",
+        "patterns": [
+          "train_gpt"
+        ]
+      },
+      {
+        "key": "16MB产物",
+        "label": "16MB Artifact",
+        "patterns": [
+          "submission.tar.gz",
+          "artifact"
+        ]
+      },
+      {
+        "key": "提交元数据",
+        "label": "提交元数据",
+        "patterns": [
+          "submission.json"
+        ]
+      },
+      {
+        "key": "训练日志",
+        "label": "训练日志",
+        "patterns": [
+          "logs/"
+        ]
+      },
+      {
+        "key": "消融实验",
+        "label": "消融实验",
+        "patterns": [
+          "ablation"
+        ]
+      },
+      {
+        "key": "BPB对比",
+        "label": "BPB对比表",
+        "patterns": [
+          "leaderboard"
+        ]
+      },
+      {
+        "key": "AI日志",
+        "label": "AI日志",
+        "patterns": [
+          "AI日志"
+        ]
+      },
+      {
+        "key": "拿来说明",
+        "label": "拿来说明",
+        "patterns": [
+          "拿来说明"
+        ]
+      }
+    ]
+  },
+  "C3": {
+    "title": "群内高质量参与",
+    "required": [
+      {
+        "key": "参与记录",
+        "label": "参与记录/反思",
+        "patterns": [
+          "参与记录",
+          "反思"
+        ]
+      },
+      {
+        "key": "AI日志",
+        "label": "AI日志",
+        "patterns": [
+          "AI日志"
+        ]
+      },
+      {
+        "key": "AAR",
+        "label": "复盘AAR",
+        "patterns": [
+          "AAR",
+          "复盘"
+        ]
+      }
+    ]
+  },
+  "C3C": {
+    "title": "双人协作与技能迁移",
+    "required": [
+      {
+        "key": "协作方案",
+        "label": "协作方案",
+        "patterns": [
+          "协作方案"
+        ]
+      },
+      {
+        "key": "技能画像",
+        "label": "技能画像",
+        "patterns": [
+          "技能画像"
+        ]
+      },
+      {
+        "key": "教学记录",
+        "label": "教学记录",
+        "patterns": [
+          "教学记录"
+        ]
+      },
+      {
+        "key": "学习笔记",
+        "label": "学习笔记",
+        "patterns": [
+          "学习笔记"
+        ]
+      },
+      {
+        "key": "联合产出",
+        "label": "联合产出",
+        "patterns": [
+          "联合产出"
+        ]
+      },
+      {
+        "key": "前后对比",
+        "label": "前后对比",
+        "patterns": [
+          "前后对比"
+        ]
+      },
+      {
+        "key": "AAR",
+        "label": "复盘AAR",
+        "patterns": [
+          "AAR",
+          "复盘"
+        ]
+      },
+      {
+        "key": "AI日志",
+        "label": "AI日志",
+        "patterns": [
+          "AI日志"
+        ]
+      }
+    ]
+  },
+  "C4": {
+    "title": "技能分享与传播",
+    "required": [
+      {
+        "key": "Skill说明",
+        "label": "Skill说明文档",
+        "patterns": [
+          "skill说明",
+          "SKILL.md",
+          "skill说明文档"
+        ]
+      },
+      {
+        "key": "可执行内容",
+        "label": "可执行技能",
+        "patterns": [
+          ".skill",
+          "skill.py",
+          "可执行"
+        ]
+      },
+      {
+        "key": "Demo",
+        "label": "Demo截图/视频",
+        "patterns": [
+          "demo",
+          ".png",
+          ".jpg",
+          ".mp4"
+        ]
+      },
+      {
+        "key": "教学说明",
+        "label": "教学说明",
+        "patterns": [
+          "教学说明"
+        ]
+      },
+      {
+        "key": "AI日志",
+        "label": "AI日志",
+        "patterns": [
+          "AI日志"
+        ]
+      }
+    ]
+  },
+  "C4A": {
+    "title": "技能提交自动评审",
+    "required": [
+      {
+        "key": "方案设计",
+        "label": "方案设计文档",
+        "patterns": [
+          "方案设计"
+        ]
+      },
+      {
+        "key": "技能包",
+        "label": "可安装技能包",
+        "patterns": [
+          "skill-evaluator",
+          ".skill",
+          "SKILL.md",
+          "c4a_evaluator"
+        ]
+      },
+      {
+        "key": "评审报告",
+        "label": "真实评审报告",
+        "patterns": [
+          "评审报告"
+        ]
+      },
+      {
+        "key": "教学说明",
+        "label": "教学说明",
+        "patterns": [
+          "教学说明"
+        ]
+      },
+      {
+        "key": "AI日志",
+        "label": "AI日志",
+        "patterns": [
+          "AI日志"
+        ]
+      },
+      {
+        "key": "拿来说明",
+        "label": "拿来说明",
+        "patterns": [
+          "拿来说明"
+        ]
+      }
+    ]
+  },
+  "C4B": {
+    "title": "公众号文章生成技能",
+    "required": [
+      {
+        "key": "技能包",
+        "label": "定制技能包",
+        "patterns": [
+          "wechat-publisher",
+          ".skill",
+          ".zip"
+        ]
+      },
+      {
+        "key": "文章链接",
+        "label": "文章链接",
+        "patterns": [
+          "文章链接"
+        ]
+      },
+      {
+        "key": "文章源文件",
+        "label": "文章源文件",
+        "patterns": [
+          "文章源文件"
+        ]
+      },
+      {
+        "key": "HTML产物",
+        "label": "转换后HTML",
+        "patterns": [
+          "output.html"
+        ]
+      },
+      {
+        "key": "教学说明",
+        "label": "教学说明",
+        "patterns": [
+          "教学说明"
+        ]
+      },
+      {
+        "key": "AI日志",
+        "label": "AI日志",
+        "patterns": [
+          "AI日志"
+        ]
+      },
+      {
+        "key": "拿来说明",
+        "label": "拿来说明",
+        "patterns": [
+          "拿来说明"
+        ]
+      }
+    ]
+  },
+  "C4C": {
+    "title": "作业自动求解与排版",
+    "required": [
+      {
+        "key": "方案设计",
+        "label": "方案设计",
+        "patterns": [
+          "方案设计"
+        ]
+      },
+      {
+        "key": "技能包",
+        "label": "可运行技能包",
+        "patterns": [
+          "homework-solver",
+          ".skill"
+        ]
+      },
+      {
+        "key": "输出PDF",
+        "label": "真实作业输出",
+        "patterns": [
+          "output.pdf"
+        ]
+      },
+      {
+        "key": "验证报告",
+        "label": "正确性验证",
+        "patterns": [
+          "验证报告"
+        ]
+      },
+      {
+        "key": "教学说明",
+        "label": "教学说明",
+        "patterns": [
+          "教学说明"
+        ]
+      },
+      {
+        "key": "AI日志",
+        "label": "AI日志",
+        "patterns": [
+          "AI日志"
+        ]
+      },
+      {
+        "key": "拿来说明",
+        "label": "拿来说明",
+        "patterns": [
+          "拿来说明"
+        ]
+      }
+    ]
+  },
+  "C4D": {
+    "title": "本地大模型 Agent 技能",
+    "required": [
+      {
+        "key": "方案设计",
+        "label": "方案设计",
+        "patterns": [
+          "方案设计"
+        ]
+      },
+      {
+        "key": "技能包",
+        "label": "Agent技能",
+        "patterns": [
+          "agent-skill",
+          "agent_map"
+        ]
+      },
+      {
+        "key": "地图HTML",
+        "label": "交互式地图",
+        "patterns": [
+          "map.html"
+        ]
+      },
+      {
+        "key": "运行截图",
+        "label": "运行截图",
+        "patterns": [
+          "screenshots/",
+          "截图"
+        ]
+      },
+      {
+        "key": "验证报告",
+        "label": "验证报告",
+        "patterns": [
+          "验证报告"
+        ]
+      },
+      {
+        "key": "教学说明",
+        "label": "教学说明",
+        "patterns": [
+          "教学说明"
+        ]
+      },
+      {
+        "key": "AI日志",
+        "label": "AI日志",
+        "patterns": [
+          "AI日志"
+        ]
+      },
+      {
+        "key": "拿来说明",
+        "label": "拿来说明",
+        "patterns": [
+          "拿来说明"
+        ]
+      }
+    ]
+  },
+  "C5": {
+    "title": "GitHub Repository",
+    "required": [
+      {
+        "key": "Repo链接",
+        "label": "Repo链接",
+        "patterns": [
+          "repo链接",
+          "链接"
+        ]
+      },
+      {
+        "key": "AI日志",
+        "label": "AI日志",
+        "patterns": [
+          "AI日志"
+        ]
+      },
+      {
+        "key": "拿来说明",
+        "label": "拿来说明",
+        "patterns": [
+          "拿来说明"
+        ]
+      }
+    ]
+  },
+  "C5A": {
+    "title": "GitHub 入门与仓库理解",
+    "required": [
+      {
+        "key": "GitHub账号",
+        "label": "GitHub账号",
+        "patterns": [
+          "GitHub账号",
+          "账号"
+        ]
+      },
+      {
+        "key": "仓库分析",
+        "label": "仓库分析",
+        "patterns": [
+          "仓库分析"
+        ]
+      },
+      {
+        "key": "截图证明",
+        "label": "截图证明",
+        "patterns": [
+          "screenshots/",
+          "截图"
+        ]
+      },
+      {
+        "key": "AAR",
+        "label": "复盘AAR",
+        "patterns": [
+          "AAR",
+          "复盘"
+        ]
+      },
+      {
+        "key": "AI日志",
+        "label": "AI日志",
+        "patterns": [
+          "AI日志"
+        ]
+      }
+    ]
+  },
+  "C6": {
+    "title": "Web Application",
+    "required": [
+      {
+        "key": "App链接",
+        "label": "可访问网址",
+        "patterns": [
+          "app链接",
+          "链接"
+        ]
+      },
+      {
+        "key": "Demo",
+        "label": "Demo视频",
+        "patterns": [
+          "demo"
+        ]
+      },
+      {
+        "key": "Repo链接",
+        "label": "Repo链接",
+        "patterns": [
+          "repo链接"
+        ]
+      },
+      {
+        "key": "AI日志",
+        "label": "AI日志",
+        "patterns": [
+          "AI日志"
+        ]
+      },
+      {
+        "key": "拿来说明",
+        "label": "拿来说明",
+        "patterns": [
+          "拿来说明"
+        ]
+      }
+    ]
+  },
+  "C6A": {
+    "title": "提交数据仪表盘",
+    "required": [
+      {
+        "key": "方案设计",
+        "label": "方案设计",
+        "patterns": [
+          "方案设计"
+        ]
+      },
+      {
+        "key": "结构化数据",
+        "label": "结构化数据目录",
+        "patterns": [
+          "_data/"
+        ]
+      },
+      {
+        "key": "网站代码",
+        "label": "仪表盘目录",
+        "patterns": [
+          "_dashboard/"
+        ]
+      },
+      {
+        "key": "Excel报表",
+        "label": "Excel报表",
+        "patterns": [
+          "report.xlsx"
+        ]
+      },
+      {
+        "key": "截图",
+        "label": "运行截图",
+        "patterns": [
+          "_screenshots/",
+          "截图"
+        ]
+      },
+      {
+        "key": "教学说明",
+        "label": "教学说明",
+        "patterns": [
+          "教学说明"
+        ]
+      },
+      {
+        "key": "AAR",
+        "label": "复盘AAR",
+        "patterns": [
+          "AAR",
+          "复盘"
+        ]
+      },
+      {
+        "key": "AI日志",
+        "label": "AI日志",
+        "patterns": [
+          "AI日志"
+        ]
+      },
+      {
+        "key": "拿来说明",
+        "label": "拿来说明",
+        "patterns": [
+          "拿来说明"
+        ]
+      }
+    ]
+  },
+  "C7": {
+    "title": "内容传播",
+    "required": [
+      {
+        "key": "文章链接",
+        "label": "文章链接",
+        "patterns": [
+          "文章",
+          "标题"
+        ]
+      },
+      {
+        "key": "数据截图",
+        "label": "传播数据截图",
+        "patterns": [
+          "数据截图",
+          "截图"
+        ]
+      },
+      {
+        "key": "AI日志",
+        "label": "AI日志",
+        "patterns": [
+          "AI日志"
+        ]
+      },
+      {
+        "key": "拿来说明",
+        "label": "拿来说明",
+        "patterns": [
+          "拿来说明"
+        ]
+      }
+    ]
+  },
+  "C8": {
+    "title": "真实项目落地",
+    "required": [
+      {
+        "key": "项目申请书",
+        "label": "Proposal",
+        "patterns": [
+          "proposal",
+          "申请书"
+        ]
+      },
+      {
+        "key": "早期验证物",
+        "label": "Demo/原型",
+        "patterns": [
+          "demo",
+          "原型"
+        ]
+      },
+      {
+        "key": "AI日志",
+        "label": "AI日志",
+        "patterns": [
+          "AI日志"
+        ]
+      },
+      {
+        "key": "拿来说明",
+        "label": "拿来说明",
+        "patterns": [
+          "拿来说明"
+        ]
+      }
+    ]
+  },
+  "C9": {
+    "title": "自驱项目",
+    "required": [
+      {
+        "key": "项目申请书",
+        "label": "Proposal",
+        "patterns": [
+          "proposal",
+          "申请书"
+        ]
+      },
+      {
+        "key": "自驱机制",
+        "label": "自驱机制",
+        "patterns": [
+          "自驱",
+          "机制"
+        ]
+      },
+      {
+        "key": "AI日志",
+        "label": "AI日志",
+        "patterns": [
+          "AI日志"
+        ]
+      },
+      {
+        "key": "拿来说明",
+        "label": "拿来说明",
+        "patterns": [
+          "拿来说明"
+        ]
+      }
+    ]
+  },
+  "C10": {
+    "title": "Build Your Own Agent",
+    "required": [
+      {
+        "key": "架构说明",
+        "label": "系统架构",
+        "patterns": [
+          "方案设计",
+          "架构",
+          "README"
+        ]
+      },
+      {
+        "key": "技能系统",
+        "label": "Skill System",
+        "patterns": [
+          "skill",
+          "技能"
+        ]
+      },
+      {
+        "key": "记忆系统",
+        "label": "Memory",
+        "patterns": [
+          "memory",
+          "记忆",
+          "KSTAR"
+        ]
+      },
+      {
+        "key": "AI日志",
+        "label": "AI日志",
+        "patterns": [
+          "AI日志"
+        ]
+      },
+      {
+        "key": "拿来说明",
+        "label": "拿来说明",
+        "patterns": [
+          "拿来说明"
+        ]
+      }
+    ]
+  },
+  "C10H": {
+    "title": "安装并驾驭 Hermes Agent",
+    "required": [
+      {
+        "key": "安装记录",
+        "label": "安装记录",
+        "patterns": [
+          "安装记录"
+        ]
+      },
+      {
+        "key": "使用演示",
+        "label": "Demo",
+        "patterns": [
+          "demo",
+          "演示"
+        ]
+      },
+      {
+        "key": "配置说明",
+        "label": "配置说明",
+        "patterns": [
+          "配置说明"
+        ]
+      },
+      {
+        "key": "AI日志",
+        "label": "AI日志",
+        "patterns": [
+          "AI日志"
+        ]
+      },
+      {
+        "key": "拿来说明",
+        "label": "拿来说明",
+        "patterns": [
+          "拿来说明"
+        ]
+      }
+    ]
+  }
+}
