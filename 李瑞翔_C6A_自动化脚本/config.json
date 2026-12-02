@@ -1,0 +1,293 @@
+{
+  "version": "1.0",
+  "note": "C6A 提交数据仪表盘 - 扫描与校验配置。改这个文件即可增加新挑战/新学生，无需改代码。",
+  "scan": {
+    "roots": [
+      {
+        "path": "..",
+        "label": "本挑战产出",
+        "kind": "flat",
+        "challenge": "C6A",
+        "source_type": "real",
+        "default_author": "李瑞翔",
+        "priority": 0,
+        "ignore_exclude": true,
+        "top_level_only": true,
+        "note": "只收本挑战顶层的交付文件；子目录（data/dashboard/screenshots/脚本/demo）以『目录标记』形式参与必填项判定，不再把系统自身产物逐个算成提交物。修掉自指效应导致的虚增与循环论证。"
+      },
+      {
+        "path": "../..",
+        "label": "课程资料包",
+        "kind": "challenge_packs",
+        "source_type": "real",
+        "priority": 1
+      },
+      {
+        "path": "E:/workbuddy/2026-10-05-21-52-26/C4A/real_submissions/final_eval",
+        "label": "C4A真实评测",
+        "kind": "flat",
+        "challenge": "C4",
+        "source_type": "real",
+        "priority": 2
+      },
+      {
+        "path": "E:/workbuddy/2026-10-05-21-52-26/C4A/real_submissions/eval_v3",
+        "label": "C4A真实评测",
+        "kind": "flat",
+        "challenge": "C4",
+        "source_type": "real",
+        "priority": 3
+      },
+      {
+        "path": "E:/workbuddy/2026-10-05-21-52-26/C4A/real_submissions/starter_package",
+        "label": "官方样例",
+        "kind": "flat",
+        "challenge": "C4",
+        "source_type": "sample",
+        "default_author": "官方starter",
+        "priority": 4
+      },
+      {
+        "path": "E:/workbuddy/2026-10-05-21-52-26/C4A/real_submissions/c4a_package",
+        "label": "C4A真实评测",
+        "kind": "flat",
+        "challenge": "C4A",
+        "source_type": "real",
+        "priority": 5
+      },
+      {
+        "path": "E:/workbuddy/2026-10-05-21-52-26/C4A/real_submissions/c4_real",
+        "label": "C4A真实评测",
+        "kind": "flat",
+        "challenge": "C4",
+        "source_type": "real",
+        "priority": 6
+      },
+      {
+        "path": "../../挑战_C4A 技能提交自动评审_5jvqje_完整资料/LiRuixiang_C4A_提交/LiRuixiang_C4A_测试用模拟提交",
+        "label": "C4A模拟样本",
+        "kind": "flat",
+        "challenge": "C4",
+        "source_type": "mock",
+        "priority": 7
+      }
+    ],
+    "exclude_dirs": [
+      "materials", "_unpacked", "__pycache__", ".git", "node_modules",
+      "李瑞翔_C6A_dashboard", "李瑞翔_C6A_data", "李瑞翔_C6A_screenshots",
+      "李瑞翔_C6A_自动化脚本", "李瑞翔_C6A_demo"
+    ],
+    "metadata_files": ["CHALLENGE.md", "README.md", "challenge.json", "challenge.yaml", "rubric.json", ".gitignore"],
+    "non_author_dirs": ["测试对比文档", "materials", "测试用模拟提交", "提交文件"],
+    "alias_map": {
+      "liruixiang": "李瑞翔",
+      "liruixiang-wangsiyu": "李瑞翔+王思雨",
+      "wangsiyu": "王思雨"
+    },
+    "mock_names": ["ZhangSan", "LiSi", "WangWu"],
+    "group_names": ["李瑞翔+王思雨"],
+    "self_challenge": "C6A"
+  },
+  "challenges": {
+    "C1": {"title": "课程资料获取与翻译", "required": [
+      {"key": "资料包说明", "label": "资料包说明", "patterns": ["资料包说明", "翻译流程", "SOP"]},
+      {"key": "AI日志", "label": "AI日志", "patterns": ["AI日志"]},
+      {"key": "AAR", "label": "复盘AAR", "patterns": ["AAR", "复盘"]},
+      {"key": "拿来说明", "label": "拿来说明", "patterns": ["拿来说明"]}
+    ]},
+    "C2": {"title": "AI for Math 论文", "required": [
+      {"key": "论文主文件", "label": "论文主文件", "patterns": ["paper.tex", "论文"]},
+      {"key": "引用库", "label": "BibTeX引用库", "patterns": ["references.bib", "bib"]},
+      {"key": "AI日志", "label": "AI日志", "patterns": ["AI日志"]},
+      {"key": "AAR", "label": "复盘AAR", "patterns": ["AAR", "复盘"]}
+    ]},
+    "C2A": {"title": "衡量 AGI 的认知能力（提案）", "required": [
+      {"key": "提案正文", "label": "提案正文", "patterns": ["proposal", "提案"]},
+      {"key": "AI日志", "label": "AI日志", "patterns": ["AI日志"]},
+      {"key": "拿来说明", "label": "拿来说明", "patterns": ["拿来说明"]}
+    ]},
+    "C2G": {"title": "参数高尔夫", "required": [
+      {"key": "方案草案", "label": "方案草案", "patterns": ["方案草案"]},
+      {"key": "方案设计", "label": "方案设计", "patterns": ["方案设计"]},
+      {"key": "训练代码", "label": "训练代码", "patterns": ["train_gpt"]},
+      {"key": "16MB产物", "label": "16MB Artifact", "patterns": ["submission.tar.gz", "artifact"]},
+      {"key": "提交元数据", "label": "提交元数据", "patterns": ["submission.json"]},
+      {"key": "训练日志", "label": "训练日志", "patterns": ["logs/"]},
+      {"key": "消融实验", "label": "消融实验", "patterns": ["ablation"]},
+      {"key": "BPB对比", "label": "BPB对比表", "patterns": ["leaderboard"]},
+      {"key": "AI日志", "label": "AI日志", "patterns": ["AI日志"]},
+      {"key": "拿来说明", "label": "拿来说明", "patterns": ["拿来说明"]}
+    ]},
+    "C3": {"title": "群内高质量参与", "required": [
+      {"key": "参与记录", "label": "参与记录/反思", "patterns": ["参与记录", "反思"]},
+      {"key": "AI日志", "label": "AI日志", "patterns": ["AI日志"]},
+      {"key": "AAR", "label": "复盘AAR", "patterns": ["AAR", "复盘"]}
+    ]},
+    "C3C": {"title": "双人协作与技能迁移", "required": [
+      {"key": "协作方案", "label": "协作方案", "patterns": ["协作方案"]},
+      {"key": "技能画像", "label": "技能画像", "patterns": ["技能画像"]},
+      {"key": "教学记录", "label": "教学记录", "patterns": ["教学记录"]},
+      {"key": "学习笔记", "label": "学习笔记", "patterns": ["学习笔记"]},
+      {"key": "联合产出", "label": "联合产出", "patterns": ["联合产出"]},
+      {"key": "前后对比", "label": "前后对比", "patterns": ["前后对比"]},
+      {"key": "AAR", "label": "复盘AAR", "patterns": ["AAR", "复盘"]},
+      {"key": "AI日志", "label": "AI日志", "patterns": ["AI日志"]}
+    ]},
+    "C4": {"title": "技能分享与传播", "required": [
+      {"key": "Skill说明", "label": "Skill说明文档", "patterns": ["skill说明", "SKILL.md", "skill说明文档"]},
+      {"key": "可执行内容", "label": "可执行技能", "patterns": [".skill", "skill.py", "可执行"]},
+      {"key": "Demo", "label": "Demo截图/视频", "patterns": ["demo", ".png", ".jpg", ".mp4"]},
+      {"key": "教学说明", "label": "教学说明", "patterns": ["教学说明"]},
+      {"key": "AI日志", "label": "AI日志", "patterns": ["AI日志"]}
+    ]},
+    "C4A": {"title": "技能提交自动评审", "required": [
+      {"key": "方案设计", "label": "方案设计文档", "patterns": ["方案设计"]},
+      {"key": "技能包", "label": "可安装技能包", "patterns": ["skill-evaluator", ".skill", "SKILL.md", "c4a_evaluator"]},
+      {"key": "评审报告", "label": "真实评审报告", "patterns": ["评审报告"]},
+      {"key": "教学说明", "label": "教学说明", "patterns": ["教学说明"]},
+      {"key": "AI日志", "label": "AI日志", "patterns": ["AI日志"]},
+      {"key": "拿来说明", "label": "拿来说明", "patterns": ["拿来说明"]}
+    ]},
+    "C4B": {"title": "公众号文章生成技能", "required": [
+      {"key": "技能包", "label": "定制技能包", "patterns": ["wechat-publisher", ".skill", ".zip"]},
+      {"key": "文章链接", "label": "文章链接", "patterns": ["文章链接"]},
+      {"key": "文章源文件", "label": "文章源文件", "patterns": ["文章源文件"]},
+      {"key": "HTML产物", "label": "转换后HTML", "patterns": ["output.html"]},
+      {"key": "教学说明", "label": "教学说明", "patterns": ["教学说明"]},
+      {"key": "AI日志", "label": "AI日志", "patterns": ["AI日志"]},
+      {"key": "拿来说明", "label": "拿来说明", "patterns": ["拿来说明"]}
+    ]},
+    "C4C": {"title": "作业自动求解与排版", "required": [
+      {"key": "方案设计", "label": "方案设计", "patterns": ["方案设计"]},
+      {"key": "技能包", "label": "可运行技能包", "patterns": ["homework-solver", ".skill"]},
+      {"key": "输出PDF", "label": "真实作业输出", "patterns": ["output.pdf"]},
+      {"key": "验证报告", "label": "正确性验证", "patterns": ["验证报告"]},
+      {"key": "教学说明", "label": "教学说明", "patterns": ["教学说明"]},
+      {"key": "AI日志", "label": "AI日志", "patterns": ["AI日志"]},
+      {"key": "拿来说明", "label": "拿来说明", "patterns": ["拿来说明"]}
+    ]},
+    "C4D": {"title": "本地大模型 Agent 技能", "required": [
+      {"key": "方案设计", "label": "方案设计", "patterns": ["方案设计"]},
+      {"key": "技能包", "label": "Agent技能", "patterns": ["agent-skill", "agent_map"]},
+      {"key": "地图HTML", "label": "交互式地图", "patterns": ["map.html"]},
+      {"key": "运行截图", "label": "运行截图", "patterns": ["screenshots/", "截图"]},
+      {"key": "验证报告", "label": "验证报告", "patterns": ["验证报告"]},
+      {"key": "教学说明", "label": "教学说明", "patterns": ["教学说明"]},
+      {"key": "AI日志", "label": "AI日志", "patterns": ["AI日志"]},
+      {"key": "拿来说明", "label": "拿来说明", "patterns": ["拿来说明"]}
+    ]},
+    "C5": {"title": "GitHub Repository", "required": [
+      {"key": "Repo链接", "label": "Repo链接", "patterns": ["repo链接", "链接"]},
+      {"key": "AI日志", "label": "AI日志", "patterns": ["AI日志"]},
+      {"key": "拿来说明", "label": "拿来说明", "patterns": ["拿来说明"]}
+    ]},
+    "C5A": {"title": "GitHub 入门与仓库理解", "required": [
+      {"key": "GitHub账号", "label": "GitHub账号", "patterns": ["GitHub账号", "账号"]},
+      {"key": "仓库分析", "label": "仓库分析", "patterns": ["仓库分析"]},
+      {"key": "截图证明", "label": "截图证明", "patterns": ["screenshots/", "截图"]},
+      {"key": "AAR", "label": "复盘AAR", "patterns": ["AAR", "复盘"]},
+      {"key": "AI日志", "label": "AI日志", "patterns": ["AI日志"]}
+    ]},
+    "C6": {"title": "Web Application", "required": [
+      {"key": "App链接", "label": "可访问网址", "patterns": ["app链接", "链接"]},
+      {"key": "Demo", "label": "Demo视频", "patterns": ["demo"]},
+      {"key": "Repo链接", "label": "Repo链接", "patterns": ["repo链接"]},
+      {"key": "AI日志", "label": "AI日志", "patterns": ["AI日志"]},
+      {"key": "拿来说明", "label": "拿来说明", "patterns": ["拿来说明"]}
+    ]},
+    "C6A": {"title": "提交数据仪表盘", "required": [
+      {"key": "方案设计", "label": "方案设计", "patterns": ["方案设计"]},
+      {"key": "结构化数据", "label": "结构化数据目录", "patterns": ["_data/"]},
+      {"key": "网站代码", "label": "仪表盘目录", "patterns": ["_dashboard/"]},
+      {"key": "Excel报表", "label": "Excel报表", "patterns": ["report.xlsx"]},
+      {"key": "截图", "label": "运行截图", "patterns": ["_screenshots/", "截图"]},
+      {"key": "教学说明", "label": "教学说明", "patterns": ["教学说明"]},
+      {"key": "AAR", "label": "复盘AAR", "patterns": ["AAR", "复盘"]},
+      {"key": "AI日志", "label": "AI日志", "patterns": ["AI日志"]},
+      {"key": "拿来说明", "label": "拿来说明", "patterns": ["拿来说明"]}
+    ]},
+    "C7": {"title": "内容传播", "required": [
+      {"key": "文章链接", "label": "文章链接", "patterns": ["文章", "标题"]},
+      {"key": "数据截图", "label": "传播数据截图", "patterns": ["数据截图", "截图"]},
+      {"key": "AI日志", "label": "AI日志", "patterns": ["AI日志"]},
+      {"key": "拿来说明", "label": "拿来说明", "patterns": ["拿来说明"]}
+    ]},
+    "C8": {"title": "真实项目落地", "required": [
+      {"key": "项目申请书", "label": "Proposal", "patterns": ["proposal", "申请书"]},
+      {"key": "早期验证物", "label": "Demo/原型", "patterns": ["demo", "原型"]},
+      {"key": "AI日志", "label": "AI日志", "patterns": ["AI日志"]},
+      {"key": "拿来说明", "label": "拿来说明", "patterns": ["拿来说明"]}
+    ]},
+    "C9": {"title": "自驱项目", "required": [
+      {"key": "项目申请书", "label": "Proposal", "patterns": ["proposal", "申请书"]},
+      {"key": "自驱机制", "label": "自驱机制", "patterns": ["自驱", "机制"]},
+      {"key": "AI日志", "label": "AI日志", "patterns": ["AI日志"]},
+      {"key": "拿来说明", "label": "拿来说明", "patterns": ["拿来说明"]}
+    ]},
+    "C10": {"title": "Build Your Own Agent", "required": [
+      {"key": "架构说明", "label": "系统架构", "patterns": ["方案设计", "架构", "README"]},
+      {"key": "技能系统", "label": "Skill System", "patterns": ["skill", "技能"]},
+      {"key": "记忆系统", "label": "Memory", "patterns": ["memory", "记忆", "KSTAR"]},
+      {"key": "AI日志", "label": "AI日志", "patterns": ["AI日志"]},
+      {"key": "拿来说明", "label": "拿来说明", "patterns": ["拿来说明"]}
+    ]},
+    "C10H": {"title": "安装并驾驭 Hermes Agent", "required": [
+      {"key": "安装记录", "label": "安装记录", "patterns": ["安装记录"]},
+      {"key": "使用演示", "label": "Demo", "patterns": ["demo", "演示"]},
+      {"key": "配置说明", "label": "配置说明", "patterns": ["配置说明"]},
+      {"key": "AI日志", "label": "AI日志", "patterns": ["AI日志"]},
+      {"key": "拿来说明", "label": "拿来说明", "patterns": ["拿来说明"]}
+    ]}
+  },
+  "quality_precheck": {
+    "note": "Level 4 评审集成：移植 C4A 的 c4_rubric.yaml 四维规则（可复用/可执行/可验证/IO明确）。规则层初判，非人工/AI终判；只读文件信号，不读语义。",
+    "source": "C4A 挑战产出 / LiRuixiang_C4A_skill-evaluator/references/c4_rubric.yaml",
+    "max_content_bytes": 52428800,
+    "text_extensions": [".md", ".txt", ".py", ".yaml", ".yml", ".json", ".html", ".csv", ".skill", ".js", ".ts"],
+    "pass_min_score": 6,
+    "fail_max_score": 1,
+    "signals": {
+      "reusable": ["安装", "install", "环境要求", "requirements", "dependencies", "pip install", "npm install", "兼容", "compatible"],
+      "executable": ["```python", "```bash", "```javascript", "def ", "class ", "---\\nname:", "workflow", "pipeline"],
+      "verifiable": ["测试", "test", "example", "示例", "预期", "expected", "demo", "result", "结果"],
+      "clear_io": ["输入", "输出", "input", "output", "→", "接受", "返回", "generates", "produces", "returns"]
+    }
+  },
+  "quality_scores": {
+    "C4|李瑞翔": 1.0,
+    "C4|skill-explainer": 0.76,
+    "C4|wechat-doc-mapper": 0.68,
+    "C4|ZhangSan": 1.0,
+    "C4|WangWu": 0.38,
+    "C4|LiSi": 0.15
+  },
+  "quality_note": "C4A 评审报告给出的综合分（0-1），仅 C4 挑战部分样本有；来自 LiRuixiang_C4A_附_评审明细_三方终评.md 与 C4A_评审报告.md。",
+  "audit": {
+    "note": "Level 4 校验引擎补充：正面回答『数据遗漏了吗』+ 命名规范检查。改这里即可换课程规模/命名规则/名册，无需改代码。",
+    "course_name": "Elite 20",
+    "nominal_class_size": 20,
+    "nominal_size_source": "CHALLENGE.md：『20人 × N个挑战』，是课程名义规模，不是实到人数，也不是本机识别到的人数",
+    "roster_file": "roster.csv",
+    "roster_note": "把真实班级名单填进李瑞翔_C6A_data/roster.csv（表头：姓名,姓名拼音,备注），系统会自动列出名单内『零本地记录』的人。名单为空时绝不编造姓名，只按本机识别到的署名主体统计。",
+    "naming_pattern": "^([^_]+)_(C\\d{1,2}[A-Z]?)_(.+)\\.([A-Za-z0-9]+)$",
+    "naming_rule": "姓名_C挑战编号_描述.扩展名，例如 李瑞翔_C6A_方案设计.md；小组署名用 姓名-姓名_C挑战_描述",
+    "naming_scope_exclude_dirs": [
+      "materials", "references", ".git", "__pycache__", "node_modules",
+      "tests", "docs", "templates", "examples", "output", "data",
+      "_dashboard", "_data", "_screenshots", "_demo", "_自动化脚本",
+      "skill-evaluator", "neoskills", "tuanwu-material-assistant", "个人仓库",
+      "提交文件", "测试用模拟提交", "论文原文核对截图",
+      "iteration-", "run-", "outputs", "-workspace", "配图", "原图"
+    ],
+    "naming_scope_max_depth": 3,
+    "naming_package_dirs": ["wechat-publisher", "skill-explainer", "wechat-doc-mapper", "evals", "scripts"],
+    "naming_package_exempt_rule": "父目录已按 姓名_C挑战_ 规范命名（如 李瑞翔_C4D_agent-skill/）或属于技能包根目录时，包内文件视为『提交包内部文件』，豁免命名校验。命名规范约束的是顶层交付物，不约束包内源码/资源/截图——否则要求 SKILL.md、requirements.txt 也带姓名前缀是不合理的。",
+    "naming_scope_rule": "只校验『学生提交物』：命中必填项的文件，或文件名带 姓名_C挑战_ 前缀的文件；且相对路径深度不超过 3 层（学生不会把交付物藏在 4 层以上）；排除官方 materials、项目内部源码/生成物工作区（如 *-workspace/iteration-*/run-*）、以及本系统自身的脚本与产出目录。原因：C4B 的必填项关键词 wechat-publisher 是目录名，会让工作区内 189 个内部文件因『路径含关键词』被误标为提交物，必须先界定作用域才不会得出虚假违规率。",
+    "gap_types": {
+      "zero_coverage_challenge": "整个挑战没有任何学生有本地记录",
+      "unidentified_roster_slot": "课程名义规模与本机识别到的署名主体之差（不列姓名，不编造）",
+      "incomplete_required": "已有记录但缺必填项",
+      "no_record_for_student": "名册内某人在某挑战完全没有本地记录（仅配置名册后计算）"
+    }
+  }
+}
