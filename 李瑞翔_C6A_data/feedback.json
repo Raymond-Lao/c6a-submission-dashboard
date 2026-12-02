@@ -1,0 +1,13 @@
+{
+  "generated_at": "2026-12-02T18:52:23+08:00",
+  "source_file": "李瑞翔_C6A_待确认清单.csv",
+  "total_rows": 7,
+  "confirmed_count": 0,
+  "pending_count": 7,
+  "by_status": {
+    "待确认": 7
+  },
+  "confirmed_by_type": {},
+  "confirmed_items": [],
+  "note": "已确认项是人工核对结果，不作为「本机有文件」的证据，只用于把待确认清单变成可闭环的核对记录。"
+}
