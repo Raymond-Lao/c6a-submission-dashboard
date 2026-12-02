@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elite 20 提交数据仪表盘 · C6A</title>
+<style>
+:root{
+  --bg:#f4f7fb; --card:#ffffff; --ink:#1f2d3d; --muted:#6b7a8d; --line:#dce5ef;
+  --accent:#2e6fb7; --accent-soft:#eaf2fb; --green:#2f8f5b; --green-bg:#e7f6ed;
+  --amber:#b7791f; --amber-bg:#fff4d9; --red:#c0392b; --red-bg:#fdeaea;
+  --gray-bg:#f0f3f7; --shadow:0 2px 10px rgba(31,58,95,.06);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",system-ui,sans-serif;
+  font-size:14px;line-height:1.6}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1280px;margin:0 auto;padding:0 22px 60px}
+header.top{background:linear-gradient(135deg,#1f3a5f,#2e6fb7);color:#fff;padding:22px 0 18px}
+header.top .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+h1{font-size:22px;margin:0;letter-spacing:.5px}
+.sub{font-size:12px;opacity:.85;margin-top:4px}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+button,.btn{font-family:inherit;font-size:13px;border:1px solid var(--line);background:var(--card);
+  color:var(--ink);border-radius:7px;padding:7px 13px;cursor:pointer;transition:.15s}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button.primary{background:#fff;color:var(--accent);border-color:#fff;font-weight:bold}
+button.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+nav.tabs{display:flex;gap:4px;flex-wrap:wrap;margin:18px 0 16px;border-bottom:1px solid var(--line)}
+nav.tabs button{border:none;border-radius:0;background:transparent;padding:9px 15px;color:var(--muted);
+  border-bottom:3px solid transparent;font-size:14px}
+nav.tabs button.on{color:var(--accent);border-bottom-color:var(--accent);font-weight:bold;background:transparent}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;
+  box-shadow:var(--shadow);margin-bottom:16px}
+.card h2{font-size:16px;margin:0 0 12px;color:var(--ink)}
+.card h3{font-size:14px;margin:0 0 8px}
+.muted{color:var(--muted);font-size:12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;box-shadow:var(--shadow)}
+.kpi .k{font-size:12px;color:var(--muted)}
+.kpi .v{font-size:26px;font-weight:bold;color:var(--accent);line-height:1.35}
+.kpi .hint{font-size:11px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:8px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.bar-row{display:grid;grid-template-columns:110px 1fr 42px;gap:10px;align-items:center;margin:7px 0;font-size:12px}
+.bar-track{background:var(--gray-bg);border-radius:6px;height:14px;overflow:hidden}
+.bar-fill{height:100%;border-radius:6px;background:var(--accent)}
+.bar-fill.g{background:var(--green)} .bar-fill.a{background:var(--amber)} .bar-fill.r{background:var(--red)}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th,td{border-bottom:1px solid var(--line);padding:8px 9px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft);color:var(--ink);font-weight:bold;cursor:pointer;white-space:nowrap;position:sticky;top:0}
+tbody tr:hover{background:#f8fbff}
+.tag{display:inline-block;padding:1px 8px;border-radius:12px;font-size:11px;white-space:nowrap}
+.t-ok{background:var(--green-bg);color:var(--green)} .t-part{background:var(--amber-bg);color:var(--amber)}
+.t-none{background:var(--red-bg);color:var(--red)} .t-mock{background:#eee9fb;color:#6b46a5}
+.t-sample{background:#e8f3f3;color:#39706e} .t-chip{background:var(--gray-bg);color:var(--muted)}
+.heat{overflow:auto}
+.heat table{font-size:11px;min-width:900px}
+.heat td.cell{text-align:center;font-size:14px;cursor:pointer;border:1px solid #fff;border-radius:4px}
+.c-ok{background:var(--green-bg)} .c-part{background:var(--amber-bg)} .c-none{background:var(--red-bg)}
+.c-empty{background:var(--gray-bg);color:#b6c0cc}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.toolbar select,.toolbar input{font-family:inherit;font-size:13px;padding:7px 9px;border:1px solid var(--line);
+  border-radius:7px;background:#fff;color:var(--ink)}
+.toolbar input{min-width:220px}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.item{border:1px solid var(--line);border-radius:9px;padding:13px;background:#fff;cursor:pointer}
+.item:hover{border-color:var(--accent);box-shadow:var(--shadow)}
+.item .name{font-weight:bold;font-size:14px}
+.item .meta{font-size:11px;color:var(--muted);margin:3px 0 8px}
+.progress{height:8px;background:var(--gray-bg);border-radius:5px;overflow:hidden}
+.progress span{display:block;height:100%;background:var(--accent)}
+.rec{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:12px 14px;margin:10px 0;background:#fff}
+.rec.partial{border-left-color:var(--amber)} .rec.missing{border-left-color:var(--red)}
+.rec-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.rec-head b{font-size:14px}
+.files{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.file{background:var(--accent-soft);border-radius:5px;padding:3px 8px;font-size:11px;max-width:330px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.miss-box{background:var(--red-bg);border-radius:6px;padding:6px 10px;margin-top:8px;color:#8e2a20;font-size:12px}
+.insight{border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 14px;
+  border-radius:0 7px 7px 0;margin:9px 0;font-size:13px}
+.caution{border-left-color:var(--amber);background:var(--amber-bg)}
+.back{display:inline-block;margin-bottom:10px}
+.timeline{display:flex;align-items:flex-end;gap:6px;height:130px;padding:8px 4px;border-bottom:1px solid var(--line)}
+.tl-bar{flex:1;background:var(--accent);border-radius:4px 4px 0 0;min-height:3px;position:relative}
+.tl-bar span{position:absolute;top:-18px;left:0;right:0;text-align:center;font-size:10px;color:var(--muted)}
+.tl-label{display:flex;gap:6px;font-size:10px;color:var(--muted);padding:4px 4px 0}
+.tl-label span{flex:1;text-align:center}
+.footer{text-align:center;color:var(--muted);font-size:11px;padding:18px 0}
+@media print{nav.tabs,.top-actions,.toolbar{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div><h1>Elite 20 提交数据仪表盘</h1>
+    <div class="sub">C6A · 数据自动扫描 · 口径透明 · <span id="gen"></span></div></div>
+  <div class="top-actions">
+    <button class="ghost" onclick="exportJSON()">导出 JSON</button>
+    <button class="ghost" onclick="exportCSV()">导出 CSV</button>
+  </div>
+</div></header>
+<div class="wrap">
+  <nav class="tabs" id="tabs"></nav>
+  <div id="app"></div>
+  <div class="footer">数据源：本机可见提交文件 · 时间取文件最后修改时间 · 缺失 ≠ 没提交</div>
+</div>
+<script src="data.js"></script>
+<script>
+const D = window.C6A_DATA;
+const INS = D.insights, RECS = D.records;
+const STATUS = {complete:{cn:'完整',cls:'t-ok',sym:'✅'},partial:{cn:'部分',cls:'t-part',sym:'⚠️'},missing:{cn:'无本地记录',cls:'t-none',sym:'❌'}};
+const QSTATUS = {pass:{cn:'初评通过',cls:'t-ok'},review:{cn:'待人工确认',cls:'t-part'},fail:{cn:'初评不通过',cls:'t-none'},unknown:{cn:'无法初评',cls:'t-chip'}};
+const TABS = [['overview','总览'],['students','学生'],['challenges','挑战'],['records','全部记录'],['missing','缺失清单'],['quality','质量初评'],['audit','覆盖与合规'],['insights','数据洞察']];
+let state = {tab:'overview', source:'real', status:'all', quality:'all', q:'', sort:'time', view:null};
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function shown(){return RECS.filter(r=>state.source==='all'||r.source_type===state.source)}
+function real(){return RECS.filter(r=>r.source_type==='real')}
+function pct(x){return (x*100).toFixed(0)+'%'}
+function route(){const h=location.hash.replace(/^#\/?/,'').split('/');state.tab=h[0]||'overview';state.view=h[1]?decodeURIComponent(h[1]):null;render()}
+function go(tab,view){location.hash='#/'+tab+(view?'/'+encodeURIComponent(view):'')}
+function kpi(k,v,hint){return `<div class="kpi"><div class="k">${k}</div><div class="v">${v}</div><div class="hint">${hint||''}</div></div>`}
+function tag(r){const s=STATUS[r.status];let extra='';
+  if(r.source_type==='mock')extra=' <span class="tag t-mock">模拟</span>';
+  if(r.source_type==='sample'||r.source_type==='mixed')extra=' <span class="tag t-sample">样例</span>';
+  return `<span class="tag ${s.cls}">${s.sym} ${s.cn}</span>${extra}`}
+function bar(label,val,cls=''){return `<div class="bar-row"><span>${esc(label)}</span><div class="bar-track"><div class="bar-fill ${cls}" style="width:${Math.max(1,val*100)}%"></div></div><span>${pct(val)}</span></div>`}
+
+function renderTabs(){document.getElementById('tabs').innerHTML=TABS.map(([k,n])=>
+  `<button class="${state.tab===k?'on':''}" onclick="go('${k}')">${n}</button>`).join('')}
+function render(){
+  renderTabs(); const a=document.getElementById('app');
+  if(state.view){a.innerHTML=detail(state.view);return}
+  if(state.tab==='overview')a.innerHTML=vOverview();
+  else if(state.tab==='students')a.innerHTML=vStudents();
+  else if(state.tab==='challenges')a.innerHTML=vChallenges();
+  else if(state.tab==='records')a.innerHTML=vRecords();
+  else if(state.tab==='missing')a.innerHTML=vMissing();
+  else if(state.tab==='quality')a.innerHTML=vQuality();
+  else if(state.tab==='audit')a.innerHTML=vAudit();
+  else a.innerHTML=vInsights();
+}
+function donut(){
+  const c=INS.status_counts, total=Math.max(1,(c.complete||0)+(c.partial||0)+(c.missing||0));
+  const parts=[['完整',c.complete||0,'#2f8f5b'],['部分',c.partial||0,'#d9a327'],['无记录',c.missing||0,'#cf6a5b']];
+  let off=0,segs='';const R=54,C=2*Math.PI*R;
+  parts.forEach(([n,v,col])=>{const len=C*v/total;segs+=`<circle r="${R}" cx="70" cy="70" fill="none" stroke="${col}" stroke-width="20" stroke-dasharray="${len-2} ${C-len+2}" stroke-dashoffset="${-off}" transform="rotate(-90 70 70)"></circle>`;off+=len});
+  return `<svg width="140" height="140" viewBox="0 0 140 140" aria-label="状态分布">${segs}<text x="70" y="66" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f3a5f">${pct((c.complete||0)/total)}</text><text x="70" y="86" text-anchor="middle" font-size="11" fill="#6b7a8d">完全齐全率</text></svg>`
+}
+function vOverview(){
+  const realRecs=real();
+  const heat挑战=Object.keys(D.challenges);
+  const cells=INS.students_real.map(s=>{let tds=`<td style="text-align:left;font-weight:bold">${esc(s)}</td>`;
+    heat挑战.forEach(c=>{const r=realRecs.find(x=>x.student===s&&x.challenge===c);
+      if(!r)tds+=`<td class="cell c-empty" title="${esc(s)} · ${c}：本地未发现">—</td>`;
+      else{const k=r.status==='complete'?'c-ok':(r.status==='partial'?'c-part':'c-none');
+        tds+=`<td class="cell ${k}" title="${esc(s)} · ${c} · ${STATUS[r.status].cn} · ${pct(r.completeness)}" onclick="go('challenge','${c}')">${STATUS[r.status].sym}</td>`}});
+    tds+=`<td><a href="javascript:go('student','${encodeURIComponent(s)}')">详情 →</a></td>`;
+    return `<tr>${tds}</tr>`}).join('');
+  const mc=INS.monthly_counts, max=Math.max(1,...mc.map(x=>x.count));
+  return `<div class="kpis">
+    ${kpi('真实记录',INS.real_records,'有本地文件')}${kpi('覆盖学生',INS.students_real.length,'真实样本')}
+    ${kpi('覆盖挑战',INS.challenges_covered.length+' / '+Object.keys(D.challenges).length,'课程全部挑战')}
+    ${kpi('必填项齐全率',pct(INS.overall_completeness),INS.required_items_present+' / '+INS.required_items_total)}
+    ${kpi('模拟样本',INS.mock_records,'不计入真实率')}${kpi('扫描文件',D.file_count,'含辅助材料')}
+    ${kpi('质量初评通过',(INS.quality_precheck&&INS.quality_precheck.counts||{}).pass||0,'C4A 四维规则粗筛')}
+    ${(D.audit&&D.audit.coverage)?kpi('挑战覆盖率',pct(D.audit.coverage.challenge_coverage_rate),D.audit.coverage.challenges_covered+' / '+D.audit.coverage.challenges_defined+' 个挑战'):''}
+  </div>
+  <div class="grid2">
+    <div class="card"><h2>提交状态分布（真实记录）</h2><div style="display:flex;gap:20px;align-items:center">${donut()}<div>
+      <div class="muted">完整 ${INS.status_counts.complete||0} 条 · 部分 ${INS.status_counts.partial||0} 条 · 无本地记录 ${INS.status_counts.missing||0} 条</div>
+      <div class="legend"><span><i class="dot" style="background:#2f8f5b"></i>完整</span><span><i class="dot" style="background:#d9a327"></i>部分</span><span><i class="dot" style="background:#cf6a5b"></i>无记录</span></div></div></div></div>
+    <div class="card"><h2>各挑战齐全率（真实记录）</h2>
+      ${INS.per_challenge.slice(0,7).map(x=>bar(x.challenge+' '+x.title.slice(0,6),x.rate,x.rate>=.8?'g':(x.rate>=.5?'a':'r'))).join('')}
+      <div class="muted">只展示有本地文件的挑战；点「挑战」页看全部。</div></div>
+  </div>
+  <div class="card"><h2>学生 × 挑战 热力图（点击格子看详情）</h2><div class="heat"><table>
+    <thead><tr><th>学生</th>${heat挑战.map(c=>`<th onclick="go('challenge','${c}')" style="cursor:pointer">${c}</th>`).join('')}<th>操作</th></tr></thead>
+    <tbody>${cells}</tbody></table></div>
+    <div class="legend"><span><i class="dot" style="background:#e7f6ed"></i>✅ 完整</span><span><i class="dot" style="background:#fff4d9"></i>⚠️ 部分</span><span><i class="dot" style="background:#fdeaea"></i>❌ 无本地记录</span><span><i class="dot" style="background:#f0f3f7"></i>— 未扫描到该组合</span></div></div>
+  <div class="grid2">
+    <div class="card"><h2>提交活跃月份（代理时间）</h2><div class="timeline">${mc.map(x=>`<div class="tl-bar" style="height:${Math.max(4,x.count/max*110)}px"><span>${x.count}</span></div>`).join('')}</div>
+      <div class="tl-label">${mc.map(x=>`<span>${x.month.slice(2)}</span>`).join('')}</div></div>
+    <div class="card"><h2>最常缺的材料</h2>${INS.missing_frequency.map(x=>bar(x.label,x.count/Math.max(1,INS.real_records),'r')).join('')||'<div class="muted">无缺失项</div>'}</div>
+  </div>
+  <div class="card"><h2>先看这三条结论</h2>${INS.conclusions.slice(0,3).map(c=>`<div class="insight">${esc(c)}</div>`).join('')}
+    <button onclick="go('quality')">查看质量初评 →</button> <button onclick="go('insights')">查看全部洞察 →</button></div>`;
+}
+function vStudents(){
+  const items=INS.per_student.map(s=>`<div class="item" onclick="go('student','${encodeURIComponent(s.student)}')">
+    <div class="name">${esc(s.student)}</div><div class="meta">覆盖 ${s.challenges} 个挑战 · ${s.files} 个文件 · 最近 ${s.last_active.slice(0,10)}</div>
+    <div class="progress"><span style="width:${s.rate*100}%"></span></div>
+    <div class="muted" style="margin-top:5px">平均齐全率 ${pct(s.rate)} · 完整 ${s.complete} / 部分 ${s.partial}</div></div>`).join('');
+  return `<div class="card"><h2>学生列表（真实样本）</h2><div class="list">${items}</div></div>`
+}
+function vChallenges(){
+  const items=INS.per_challenge.map(c=>`<div class="item" onclick="go('challenge','${c.challenge}')">
+    <div class="name">${c.challenge} · ${esc(c.title)}</div><div class="meta">${c.students} 位学生有本地文件</div>
+    <div class="progress"><span style="width:${c.rate*100}%"></span></div>
+    <div class="muted" style="margin-top:5px">平均齐全率 ${pct(c.rate)} · 完整 ${c.complete} / 部分 ${c.partial} / 无记录 ${c.missing}</div></div>`).join('');
+  return `<div class="card"><h2>挑战列表</h2><div class="list">${items}</div></div>`
+}
+function qtag(r){const q=r.quality_precheck;if(!q)return '';const s=QSTATUS[q.status]||QSTATUS.unknown;
+  return `<span class="tag ${s.cls}" title="C4A 四维规则初评，非终判">初评 ${s.cn} ${q.score}/8</span>`}
+function recCard(r){
+  return `<div class="rec ${r.status}"><div class="rec-head"><b>${esc(r.student)} · ${r.challenge}</b>${tag(r)} ${qtag(r)}
+    <span class="muted">齐全 ${pct(r.completeness)} · ${r.files.length} 个文件 · ${r.submitted_at_proxy.slice(0,16).replace('T',' ')}</span></div>
+    <div class="muted">已交：${esc(r.present_labels.join('、')||'无')}${r.quality_score!==null&&r.quality_score!==undefined?' · C4A人工分 '+r.quality_score:''}${r.notes?' · '+esc(r.notes):''}</div>
+    ${r.missing.length?`<div class="miss-box">缺：${esc(r.missing.join('、'))}</div>`:''}
+    <div class="files">${r.files.map(f=>`<a class="file" href="${esc(f.absolute_path)}" title="${esc(f.absolute_path)}" target="_blank">${esc(f.filename)}</a>`).join('')}</div></div>`
+}
+function vRecords(){
+  let rows=shown().filter(r=>state.status==='all'||r.status===state.status)
+    .filter(r=>state.quality==='all'||(r.quality_precheck&&r.quality_precheck.status===state.quality))
+    .filter(r=>!state.q||JSON.stringify(r).toLowerCase().includes(state.q.toLowerCase()));
+  rows.sort((a,b)=>state.sort==='time'?b.submitted_at_proxy.localeCompare(a.submitted_at_proxy):
+    (state.sort==='rate'?a.completeness-b.completeness:(a.student+a.challenge).localeCompare(b.student+b.challenge)));
+  return `<div class="card"><h2>全部提交记录</h2><div class="toolbar">
+    <label>来源 <select onchange="state.source=this.value;render()"><option value="real" ${state.source==='real'?'selected':''}>真实</option><option value="all" ${state.source==='all'?'selected':''}>全部（含模拟/样例）</option><option value="mock" ${state.source==='mock'?'selected':''}>仅模拟</option></select></label>
+    <label>状态 <select onchange="state.status=this.value;render()"><option value="all" ${state.status==='all'?'selected':''}>全部</option><option value="complete" ${state.status==='complete'?'selected':''}>完整</option><option value="partial" ${state.status==='partial'?'selected':''}>部分</option><option value="missing" ${state.status==='missing'?'selected':''}>无本地记录</option></select></label>
+    <label>质量初评 <select onchange="state.quality=this.value;render()"><option value="all" ${state.quality==='all'?'selected':''}>全部</option>${Object.entries(QSTATUS).map(([k,v])=>`<option value="${k}" ${state.quality===k?'selected':''}>${v.cn}</option>`).join('')}</select></label>
+    <label>排序 <select onchange="state.sort=this.value;render()"><option value="time" ${state.sort==='time'?'selected':''}>时间（新→旧）</option><option value="rate" ${state.sort==='rate'?'selected':''}>齐全率（低→高）</option><option value="name" ${state.sort==='name'?'selected':''}>学生+挑战</option></select></label>
+    <input placeholder="搜索学生 / 挑战 / 文件名" value="${esc(state.q)}" oninput="state.q=this.value;render();var i=document.querySelector('.toolbar input');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}">
+    <span class="muted">共 ${rows.length} 条</span></div>
+    <div style="max-height:640px;overflow:auto"><table><thead><tr><th>学生</th><th>挑战</th><th>状态</th><th>质量初评</th><th>齐全率</th><th>时间(代理)</th><th>文件</th><th>缺失</th></tr></thead><tbody>
+    ${rows.map(r=>`<tr><td><a href="javascript:go('student','${encodeURIComponent(r.student)}')">${esc(r.student)}</a></td>
+      <td><a href="javascript:go('challenge','${r.challenge}')">${r.challenge}</a></td><td>${tag(r)}</td><td>${qtag(r)}</td><td>${pct(r.completeness)}</td>
+      <td>${r.submitted_at_proxy.slice(0,16).replace('T',' ')}</td><td>${r.files.length}</td><td>${esc(r.missing.join('、'))}</td></tr>`).join('')}
+    </tbody></table></div></div>`
+}
+function vMissing(){
+  const rows=shown().filter(r=>r.missing.length).sort((a,b)=>a.completeness-b.completeness);
+  return `<div class="card"><h2>缺失清单（${rows.length} 条）</h2><div class="muted">红色表示本地未找到对应必填文件；请先与本人核对，不要直接判定为没交。</div>
+    ${rows.map(recCard).join('')}</div>`
+}
+function vQuality(){
+  const qs=INS.quality_precheck||{counts:{},assessed:0,average_score:'—'};
+  const c=qs.counts||{}, total=Math.max(1,qs.assessed||0);
+  const dims=[['reusable','可复用'],['executable','可执行'],['verifiable','可验证'],['clear_io','IO明确']];
+  const judged=RECS.filter(r=>r.quality_score!==null&&r.quality_score!==undefined&&r.quality_precheck);
+  return `<div class="kpis">
+    ${kpi('初评通过',c.pass||0,'四项均达标')}${kpi('待人工确认',c.review||0,'有维度未达标')}
+    ${kpi('初评不通过',c.fail||0,'总分≤1')}${kpi('无法初评',c.unknown||0,'二进制内容')}
+    ${kpi('初评平均分',qs.average_score,'满分 8 / 已评 '+total+' 条')}
+  </div>
+  <div class="card"><h2>这是什么：C4A 四维规则初评</h2>
+    <div class="muted">把 C4A 的四条质量标准（可复用 / 可执行 / 可验证 / IO明确）接到每条提交记录上，逐条读文件做信号匹配。每项 0–2 分，合计 0–8 分。
+    <b>这是粗筛，不是终判</b>：图片、视频读不出文字，只会标「无法初评」，不代表质量差。</div></div>
+  <div class="grid2"><div class="card"><h2>各维度达标情况（真实记录）</h2>
+    ${dims.map(([k,n])=>{let good=0,part=0,bad=0;
+      real().forEach(r=>{const g=r.quality_precheck&&r.quality_precheck.dimensions[k].grade;
+        if(g===2)good++;else if(g===1)part++;else bad++});
+      return `<div style="margin:10px 0"><div style="font-weight:bold">${n}</div>
+      <div class="bar-row"><span>达标</span><div class="bar-track"><div class="bar-fill g" style="width:${good/total*100}%"></div></div><span>${good}</span></div>
+      <div class="bar-row"><span>部分</span><div class="bar-track"><div class="bar-fill a" style="width:${part/total*100}%"></div></div><span>${part}</span></div>
+      <div class="bar-row"><span>未达标</span><div class="bar-track"><div class="bar-fill r" style="width:${bad/total*100}%"></div></div><span>${bad}</span></div></div>`}).join('')}
+  </div>
+  <div class="card"><h2>规则初评 vs 人工分（${judged.length} 条）</h2>
+    ${judged.map(r=>`<div class="insight">${esc(r.student)} · ${r.challenge}：初评 <b>${r.quality_precheck.score}/8</b> ｜ C4A 人工 <b>${r.quality_score}</b> ${r.quality_precheck.status==='pass'?'':''}</div>`).join('')||'<div class="muted">无对照样本</div>'}
+    <div class="insight caution">粗筛能挑出明显薄弱的，但分不出人工分的细微差距。终判仍需人工深审。</div>
+  </div></div>
+  <div class="card"><h2>逐条初评明细</h2><div class="toolbar">
+    <label>初评状态 <select onchange="state.quality=this.value;render()">
+      <option value="all" ${state.quality==='all'?'selected':''}>全部</option>
+      ${Object.entries(QSTATUS).map(([k,v])=>`<option value="${k}" ${state.quality===k?'selected':''}>${v.cn}</option>`).join('')}
+    </select></label><span class="muted">共 ${RECS.filter(r=>state.quality==='all'||(r.quality_precheck&&r.quality_precheck.status===state.quality)).length} 条</span></div>
+    <div style="max-height:640px;overflow:auto"><table><thead><tr><th>学生</th><th>挑战</th><th>状态</th><th>初评分</th><th>可复用</th><th>可执行</th><th>可验证</th><th>IO明确</th><th>弱项</th></tr></thead><tbody>
+    ${RECS.filter(r=>state.quality==='all'||(r.quality_precheck&&r.quality_precheck.status===state.quality)).map(r=>{
+      const q=r.quality_precheck,d=q.dimensions;
+      return `<tr><td><a href="javascript:go('student','${encodeURIComponent(r.student)}')">${esc(r.student)}</a></td>
+      <td>${r.challenge}</td><td>${qtag(r)}</td><td>${q.score}/8</td>
+      ${['reusable','executable','verifiable','clear_io'].map(k=>`<td>${['❌','⚠️','✅'][d[k].grade]}</td>`).join('')}
+      <td>${esc(q.weak_dimensions.join('、')||'—')}</td></tr>`}).join('')}
+    </tbody></table></div></div>`;
+}
+function vAudit(){
+  const A=D.audit;
+  if(!A)return '<div class="card"><h2>尚未运行审计引擎</h2><div class="muted">请运行 run_all.py 生成覆盖与命名审计数据。</div></div>';
+  const C=A.coverage,G=A.gaps,N=A.naming,F=A.feedback;
+  const covRows=[
+    ['课程名义规模',C.nominal_class_size+' 人',C.nominal_size_source],
+    ['定义挑战数',C.challenges_defined+' 个','config.json 中已配置必填清单'],
+    ['有本地记录的挑战',C.challenges_covered+' 个','覆盖率 '+pct(C.challenge_coverage_rate)],
+    ['零覆盖挑战',C.zero_coverage_challenges.length+' 个',C.zero_coverage_challenges.map(x=>x.challenge).join('、')||'无'],
+    ['本机识别署名主体',C.students_identified+' 个',C.students_identified_names.join('、')],
+    ['未识别名额',C.unidentified_slots+' 个','数据源缺口，不点名、不编造'],
+    ['真实提交记录',C.cells_with_records+' 条','完成率的真实分母'],
+    ['理论格位（仅参考）',C.theoretical_cells+' 个','名义人数 × 挑战数，不用于算完成率'],
+    ['班级名册','已配置'===String(C.roster_configured)?'已配置':'未配置',C.roster_configured?'名册 '+C.roster_size+' 人；零记录 '+C.roster_no_record.length+' 人':'填 roster.csv 后可自动点出名单内零记录的人'],
+  ];
+  return `<div class="kpis">
+    ${kpi('挑战覆盖率',pct(C.challenge_coverage_rate),C.challenges_covered+' / '+C.challenges_defined)}
+    ${kpi('零覆盖挑战',C.zero_coverage_challenges.length,'整个挑战无本地记录')}
+    ${kpi('识别署名主体',C.students_identified,'真实样本')}
+    ${kpi('未识别名额',C.unidentified_slots,'不点名、不编造')}
+    ${kpi('命名合规率',pct(N.compliance_rate),N.compliant+' / '+N.total_in_scope)}
+    ${kpi('命名不合规',N.violations,'顶层交付物')}
+    ${kpi('待确认缺口',G.total,'可发群核对')}
+    ${kpi('已人工确认',F.applied_count,'纠错闭环')}
+  </div>
+  <div class="card"><h2>一、覆盖边界：正面回答「遗漏了吗」</h2>
+    <div class="insight caution">⚠️ 名义 ${C.nominal_class_size} 人 × ${C.challenges_defined} 挑战 = ${C.theoretical_cells} 个理论格位，
+    <b>只用来说明覆盖边界，绝不拿来算完成率</b>。完成率分母始终是「本机扫到文件的真实记录」；
+    「未识别名额」是数据源缺口，不等于这些同学没交，且系统不编造姓名。</div>
+    <table><thead><tr><th style="cursor:default">指标</th><th style="cursor:default">数值</th><th style="cursor:default">口径说明</th></tr></thead><tbody>
+    ${covRows.map(x=>`<tr><td><b>${esc(x[0])}</b></td><td>${esc(x[1])}</td><td class="muted">${esc(x[2])}</td></tr>`).join('')}
+    </tbody></table>
+    <div class="muted" style="margin-top:8px">${esc(C.gap_note)}</div></div>
+  <div class="grid2">
+    <div class="card"><h2>二、缺口清单（${G.total} 条）</h2>
+      ${G.by_type.map(x=>bar(x.label,x.count/Math.max(1,G.total),'a')).join('')}
+      <div class="muted" style="margin-top:8px">${esc(G.note)}</div></div>
+    <div class="card"><h2>三、命名规范检查</h2>
+      <div class="muted" style="margin-bottom:8px">规则：<b>${esc(N.rule)}</b></div>
+      ${bar('合规 '+N.compliant,N.compliance_rate,'g')}
+      ${bar('不合规 '+N.violations,N.violations/Math.max(1,N.total_in_scope),'r')}
+      <div class="muted" style="margin-top:8px">库存 ${N.total_files_scanned} 个文件，排除 ${N.excluded_out_of_scope} 个非提交物，
+      最终纳入 <b>${N.total_in_scope}</b> 个顶层交付物。</div>
+      <div class="insight caution" style="margin-top:8px">${esc(N.note)}</div></div>
+  </div>
+  <div class="card"><h2>四、缺口逐条明细（可直接发群核对）</h2>
+    <div style="max-height:420px;overflow:auto"><table><thead><tr><th style="cursor:default">ID</th><th style="cursor:default">类型</th><th style="cursor:default">学生</th><th style="cursor:default">挑战</th><th style="cursor:default">说明</th><th style="cursor:default">建议动作</th></tr></thead><tbody>
+    ${G.items.map(g=>`<tr><td>${esc(g.id)}</td><td>${esc(g.label)}</td><td>${esc(g.student)}</td><td>${esc(g.challenge)}</td>
+      <td>${esc(g.detail)}</td><td class="muted">${esc(g.action)}</td></tr>`).join('')}
+    </tbody></table></div></div>
+  <div class="grid2">
+    <div class="card"><h2>五、命名不合规明细（${N.violations} 条）</h2>
+      ${N.issues.length?`<div style="max-height:340px;overflow:auto"><table><thead><tr><th style="cursor:default">文件</th><th style="cursor:default">挑战</th><th style="cursor:default">原因</th><th style="cursor:default">改法</th></tr></thead><tbody>
+      ${N.issues.map(i=>`<tr><td>${esc(i.filename)}</td><td>${i.challenge}</td><td>${esc(i.reason)}</td><td class="muted">${esc(i.suggestion)}</td></tr>`).join('')}
+      </tbody></table></div>`:'<div class="muted">无不合规文件</div>'}</div>
+    <div class="card"><h2>六、作用域排除证据</h2>
+      <div class="muted" style="margin-bottom:8px">先界定作用域，才不会把官方材料/项目内部文件误判为违规。</div>
+      <table><thead><tr><th style="cursor:default">排除原因</th><th style="cursor:default">文件数</th></tr></thead><tbody>
+      ${N.excluded_reasons.map(x=>`<tr><td>${esc(x.reason)}</td><td>${x.count}</td></tr>`).join('')}
+      </tbody></table>
+      <div class="muted" style="margin-top:8px">每个挑战的合规率：</div>
+      ${N.by_challenge.slice(0,8).map(x=>bar(x.challenge,x.rate,x.rate>=.9?'g':(x.rate>=.7?'a':'r'))).join('')}
+    </div>
+  </div>
+  <div class="card"><h2>七、反馈闭环（下一期直接用）</h2>
+    <div class="insight">${esc(F.workflow)}</div>
+    <div class="muted">当前：待确认清单 ${F.template_rows} 条，已确认 ${F.applied_count} 条，待确认 ${F.pending_count} 条
+    （已确认已提交 ${F.confirmed_submitted}、确认未交 ${F.confirmed_missing}）。</div>
+    <div class="insight caution">${esc(F.note_manual_only)}</div>
+    <div class="muted">${esc(F.note)}</div></div>
+  <div class="card"><h2>八、四条红线</h2>
+    ${A.red_lines.map(x=>`<div class="insight">• ${esc(x)}</div>`).join('')}</div>`;
+}
+function vInsights(){
+  return `<div class="card"><h2>数据洞察（每条都有数据支撑）</h2>
+    ${INS.conclusions.map((c,i)=>`<div class="insight ${c.indexOf('口径提醒')>=0?'caution':''}"><b>${i+1}.</b> ${esc(c)}</div>`).join('')}</div>
+  <div class="grid2"><div class="card"><h2>各挑战齐全率</h2>${INS.per_challenge.map(x=>bar(x.challenge+' '+x.title.slice(0,6),x.rate,x.rate>=.8?'g':(x.rate>=.5?'a':'r'))).join('')}</div>
+  <div class="card"><h2>缺失项频次</h2>${INS.missing_frequency.map(x=>bar(x.label,x.count/Math.max(1,INS.real_records),'r')).join('')}</div></div>
+  <div class="card"><h2>口径说明（为什么这么算）</h2>
+    <table><tbody>${Object.entries({时间:INS.meta&&INS.meta.time_basis||D.meta.time_basis,学生:D.meta.student_basis,小组:D.meta.group_rule,去重:D.meta.dedup_rule,缺失:D.meta.missing_rule,样本:D.meta.mock_rule}).map(([k,v])=>`<tr><th style="width:80px;cursor:default">${k}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table></div>`
+}
+function detail(key){
+  const isStu=!Object.prototype.hasOwnProperty.call(D.challenges,key);
+  const rows=RECS.filter(r=>isStu?r.student===key:r.challenge===key);
+  const title=isStu?key:key+' · '+D.challenges[key].title;
+  const back=`<a class="back" href="javascript:go('${isStu?'students':'challenges'}')">← 返回列表</a>`;
+  const rates=rows.map(r=>r.completeness), avg=rates.length?rates.reduce((a,b)=>a+b,0)/rates.length:0;
+  return `<div class="card">${back}<h2>${esc(title)}</h2>
+    <div class="muted">${rows.length} 条记录 · 平均齐全率 ${pct(avg)} · 文件合计 ${rows.reduce((s,r)=>s+r.files.length,0)}</div>
+    <div class="progress" style="margin-top:8px"><span style="width:${avg*100}%"></span></div></div>
+    <div class="card"><h2>提交明细</h2>${rows.map(recCard).join('')}</div>`
+}
+function dl(name,content,type){
+  const blob=new Blob(['\ufeff'+content],{type:type});const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+function exportJSON(){dl('LiRuixiang_C6A_submissions.json',JSON.stringify(D,null,2),'application/json')}
+function exportCSV(){
+  const h=['学生','挑战','状态','齐全率','时间(代理)','文件数','缺失项','来源','质量初评','初评分'];
+  const q=s=>'"'+String(s==null?'':s).replace(/"/g,'""')+'"';
+  const lines=[h.join(',')].concat(RECS.map(r=>[r.student,r.challenge,STATUS[r.status].cn,r.completeness,
+    r.submitted_at_proxy,r.files.length,r.missing.join(' | '),r.source_labels.join(' | '),
+    r.quality_precheck?r.quality_precheck.status_cn:'',r.quality_precheck?r.quality_precheck.score:''].map(q).join(',')));
+  dl('LiRuixiang_C6A_submissions.csv',lines.join('\r\n'),'text/csv')
+}
+document.getElementById('gen').textContent=D.meta.generated_at.slice(0,16).replace('T',' ');
+window.addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
